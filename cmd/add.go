@@ -23,7 +23,10 @@ func addRun(_ *cobra.Command, args []string) {
 	for _, x := range args {
 		items = append(items, todo.Item{Text: x})
 	}
-	fmt.Printf("%#v\n", items)
+	err := todo.SaveItems("/Users/abasalaev/.tridos.json", items)
+	if err != nil {
+		fmt.Errorf("%v\n", err)
+	}
 }
 
 func init() {
