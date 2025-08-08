@@ -5,6 +5,7 @@ package cmd
 
 import (
 	"fmt"
+	"github.com/Razorr1996/tri/todo"
 
 	"github.com/spf13/cobra"
 )
@@ -17,10 +18,12 @@ var addCmd = &cobra.Command{
 	Run:   addRun,
 }
 
-func addRun(cmd *cobra.Command, args []string) {
+func addRun(_ *cobra.Command, args []string) {
+	var items []todo.Item
 	for _, x := range args {
-		fmt.Println(x)
+		items = append(items, todo.Item{Text: x})
 	}
+	fmt.Printf("%#v\n", items)
 }
 
 func init() {
