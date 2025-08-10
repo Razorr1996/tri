@@ -15,6 +15,17 @@ var addCmd = &cobra.Command{
 	Short: "Add a new todo",
 	Long:  `Add will create a new todo item to the list`,
 	Run:   addRun,
+	ValidArgsFunction: func(_ *cobra.Command, args []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
+		var comps []cobra.Completion
+
+		if len(args) == 0 {
+			comps = cobra.AppendActiveHelp(nil, "You must at least one todo item")
+		} else {
+			comps = cobra.AppendActiveHelp(nil, "You can add as many todo items as you want")
+		}
+
+		return comps, cobra.ShellCompDirectiveNoFileComp
+	},
 }
 
 func addRun(_ *cobra.Command, args []string) {
