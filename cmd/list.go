@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strconv"
 	"text/tabwriter"
 
 	"github.com/Razorr1996/tri/todo"
@@ -33,7 +32,7 @@ func listRun(_ *cobra.Command, _ []string) {
 	defer w.Flush()
 
 	for _, i := range items {
-		fmt.Fprintf(w, "%s\t%s\t\n", strconv.Itoa(i.Priority), i.Text)
+		fmt.Fprintf(w, "%s\t%s\t\n", i.PrettyPriority(), i.Text)
 	}
 }
 
