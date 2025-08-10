@@ -14,6 +14,7 @@ type Item struct {
 	Text     string
 	Priority int
 	Position int
+	Done     bool
 }
 
 func SaveItems(filename string, items []Item) error {
