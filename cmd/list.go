@@ -3,6 +3,9 @@ package cmd
 import (
 	"fmt"
 	"log"
+	"os"
+	"strconv"
+	"text/tabwriter"
 
 	"github.com/Razorr1996/tri/todo"
 	"github.com/spf13/cobra"
@@ -14,6 +17,9 @@ var listCmd = &cobra.Command{
 	Short: "List todo items",
 	Long:  `List will show list of saved todo items`,
 	Run:   listRun,
+	ValidArgsFunction: func(_ *cobra.Command, _ []string, _ string) ([]cobra.Completion, cobra.ShellCompDirective) {
+		return nil, cobra.ShellCompDirectiveNoFileComp
+	},
 }
 
 func listRun(_ *cobra.Command, _ []string) {
@@ -23,7 +29,12 @@ func listRun(_ *cobra.Command, _ []string) {
 		log.Printf("%v\n", err)
 	}
 
-	fmt.Println(items)
+	w := tabwriter.NewWriter(os.Stdout, 0, 0, 1, ' ', 0)
+	defer w.Flush()
+
+	for _, i := range items {
+		fmt.Fprintf(w, "%s\t%s\t\n", strconv.Itoa(i.Priority), i.Text)
+	}
 }
 
 func init() {

@@ -33,7 +33,7 @@ var addCmd = &cobra.Command{
 func addRun(_ *cobra.Command, args []string) {
 	items, err := todo.ReadItems(todo.JsonFile)
 	if err != nil {
-		log.Printf("%v", err)
+		log.Printf("%v\n", err)
 	}
 
 	for _, x := range args {
