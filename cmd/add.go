@@ -5,9 +5,15 @@ package cmd
 
 import (
 	"fmt"
+	"log"
+
 	"github.com/Razorr1996/tri/todo"
 
 	"github.com/spf13/cobra"
+)
+
+const (
+	jsonFile = "/Users/abasalaev/.tridos.json"
 )
 
 // addCmd represents the add command
@@ -19,12 +25,16 @@ var addCmd = &cobra.Command{
 }
 
 func addRun(_ *cobra.Command, args []string) {
-	var items []todo.Item
+	items, err := todo.ReadItems(jsonFile)
+	if err != nil {
+		log.Printf("%v", err)
+	}
+
 	for _, x := range args {
 		items = append(items, todo.Item{Text: x})
 	}
-	err := todo.SaveItems("/Users/abasalaev/.tridos.json", items)
-	if err != nil {
+
+	if err := todo.SaveItems(jsonFile, items); err != nil {
 		fmt.Errorf("%v\n", err)
 	}
 }
