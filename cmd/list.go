@@ -35,7 +35,7 @@ func listRun(_ *cobra.Command, _ []string) {
 	defer w.Flush()
 
 	for _, i := range items {
-		fmt.Fprintf(w, "%s\t%s\t%s\t\n", i.Label(), i.PrettyPriority(), i.Text)
+		fmt.Fprintf(w, "%s\t%s\t%s\t%s\t\n", i.Label(), i.PrettyDone(), i.PrettyPriority(), i.Text)
 	}
 }
 

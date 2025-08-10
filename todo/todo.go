@@ -72,6 +72,13 @@ func (i *Item) PrettyPriority() string {
 	}
 }
 
+func (i *Item) PrettyDone() string {
+	if i.Done {
+		return "X"
+	}
+	return ""
+}
+
 func (i *Item) Label() string {
 	return strconv.Itoa(i.Position) + "."
 }
@@ -87,6 +94,10 @@ func (b ByPriority) Swap(i, j int) {
 }
 
 func (b ByPriority) Less(i, j int) bool {
+	if b[i].Done != b[j].Done {
+		return b[j].Done
+	}
+
 	if b[i].Priority == b[j].Priority {
 		return b[i].Position < b[j].Position
 	}
