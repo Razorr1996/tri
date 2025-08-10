@@ -10,7 +10,8 @@ const (
 )
 
 type Item struct {
-	Text string
+	Text     string
+	Priority int
 }
 
 func SaveItems(filename string, items []Item) error {
@@ -40,4 +41,15 @@ func ReadItems(filename string) ([]Item, error) {
 	}
 
 	return items, nil
+}
+
+func (i *Item) SetPriority(priority int) {
+	switch priority {
+	case 1:
+		i.Priority = 1
+	case 3:
+		i.Priority = 3
+	default:
+		i.Priority = 2
+	}
 }
