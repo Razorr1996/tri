@@ -10,7 +10,7 @@ type Item struct {
 }
 
 func SaveItems(filename string, items []Item) error {
-	b, err := json.Marshal(items)
+	b, err := json.MarshalIndent(items, "", "  ")
 	if err != nil {
 		return err
 	}
