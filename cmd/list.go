@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"sort"
 	"text/tabwriter"
 
 	"github.com/Razorr1996/tri/todo"
@@ -24,6 +25,8 @@ var listCmd = &cobra.Command{
 func listRun(_ *cobra.Command, _ []string) {
 	items, err := todo.ReadItems(todo.JsonFile)
 
+	sort.Sort(todo.ByPriority(items))
+
 	if err != nil {
 		log.Printf("%v\n", err)
 	}
@@ -32,7 +35,7 @@ func listRun(_ *cobra.Command, _ []string) {
 	defer w.Flush()
 
 	for _, i := range items {
-		fmt.Fprintf(w, "%s\t%s\t\n", i.PrettyPriority(), i.Text)
+		fmt.Fprintf(w, "%s\t%s\t%s\t\n", i.Label(), i.PrettyPriority(), i.Text)
 	}
 }
 
