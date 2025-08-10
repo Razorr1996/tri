@@ -5,6 +5,10 @@ import (
 	"os"
 )
 
+const (
+	JsonFile = "/Users/abasalaev/.tridos.json"
+)
+
 type Item struct {
 	Text string
 }

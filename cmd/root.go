@@ -1,6 +1,3 @@
-/*
-Copyright © 2025 Artem Basalaev <basa62.1996@gmail.com>
-*/
 package cmd
 
 import (

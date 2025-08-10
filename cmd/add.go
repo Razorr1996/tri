@@ -1,6 +1,3 @@
-/*
-Copyright © 2025 Artem Basalaev <basa62.1996@gmail.com>
-*/
 package cmd
 
 import (
@@ -12,10 +9,6 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const (
-	jsonFile = "/Users/abasalaev/.tridos.json"
-)
-
 // addCmd represents the add command
 var addCmd = &cobra.Command{
 	Use:   "add",
@@ -25,7 +18,7 @@ var addCmd = &cobra.Command{
 }
 
 func addRun(_ *cobra.Command, args []string) {
-	items, err := todo.ReadItems(jsonFile)
+	items, err := todo.ReadItems(todo.JsonFile)
 	if err != nil {
 		log.Printf("%v", err)
 	}
@@ -34,7 +27,7 @@ func addRun(_ *cobra.Command, args []string) {
 		items = append(items, todo.Item{Text: x})
 	}
 
-	if err := todo.SaveItems(jsonFile, items); err != nil {
+	if err := todo.SaveItems(todo.JsonFile, items); err != nil {
 		fmt.Errorf("%v\n", err)
 	}
 }
