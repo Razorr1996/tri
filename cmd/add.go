@@ -11,7 +11,7 @@ import (
 
 // addCmd represents the add command
 var addCmd = &cobra.Command{
-	Use:   "add",
+	Use:   "add items...",
 	Short: "Add a new todo",
 	Long:  `Add will create a new todo item to the list`,
 	Run:   addRun,
