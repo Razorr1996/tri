@@ -9,6 +9,7 @@ import (
 
 	"github.com/Razorr1996/tri/todo"
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 )
 
 // doneCmd represents the done command
@@ -29,7 +30,7 @@ func doneRun(_ *cobra.Command, args []string) {
 		log.Fatalln(args[0], "is not a valid label\n", err)
 	}
 
-	items, err := todo.ReadItems(todo.JsonFile)
+	items, err := todo.ReadItems(viper.GetString("datafile"))
 	if err != nil {
 		log.Fatalln(fmt.Errorf("error reading items: %w", err))
 	}
@@ -39,7 +40,10 @@ func doneRun(_ *cobra.Command, args []string) {
 		fmt.Printf("%q %v\n", items[i-1].Text, "marked done")
 
 		sort.Sort(todo.ByPriority(items))
-		todo.SaveItems(todo.JsonFile, items)
+		err := todo.SaveItems(viper.GetString("datafile"), items)
+		if err != nil {
+			cobra.CheckErr(err)
+		}
 	} else {
 		fmt.Println(i, "doesn't match any item")
 	}

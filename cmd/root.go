@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
@@ -50,7 +51,6 @@ func initConfig() {
 		// Use the config file from the flag.
 		viper.SetConfigFile(cfgFile)
 	} else {
-		// Find home directory.
 		home, err := os.UserHomeDir()
 		cobra.CheckErr(err)
 
@@ -60,7 +60,13 @@ func initConfig() {
 		viper.SetConfigName(".tri")
 	}
 
+	home, err := os.UserHomeDir()
+	cobra.CheckErr(err)
+
+	viper.SetDefault("datafile", path.Join(home, ".tri-db.json"))
+
 	viper.AutomaticEnv() // read in environment variables that match
+	viper.SetEnvPrefix("tri")
 
 	// If a config file is found, read it in.
 	if err := viper.ReadInConfig(); err == nil {

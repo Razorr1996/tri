@@ -3,8 +3,10 @@ package cmd
 import (
 	"fmt"
 	"log"
+	"os"
 
 	"github.com/Razorr1996/tri/todo"
+	"github.com/spf13/viper"
 
 	"github.com/spf13/cobra"
 )
@@ -31,8 +33,8 @@ var addCmd = &cobra.Command{
 }
 
 func addRun(_ *cobra.Command, args []string) {
-	items, err := todo.ReadItems(todo.JsonFile)
-	if err != nil {
+	items, err := todo.ReadItems(viper.GetString("datafile"))
+	if err != nil && !os.IsNotExist(err) {
 		log.Printf("%v\n", err)
 	}
 
@@ -42,7 +44,7 @@ func addRun(_ *cobra.Command, args []string) {
 		items = append(items, item)
 	}
 
-	if err := todo.SaveItems(todo.JsonFile, items); err != nil {
+	if err := todo.SaveItems(viper.GetString("datafile"), items); err != nil {
 		fmt.Errorf("%v\n", err)
 	}
 }
